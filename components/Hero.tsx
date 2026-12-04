@@ -1,106 +1,129 @@
 import Image from "next/image";
+import {
+  AndroidLogo,
+  AppleLogo,
+  BellRinging,
+  ArrowDown,
+  Wallet,
+} from "@phosphor-icons/react/dist/ssr";
 import StoreBadges from "./StoreBadges";
-import Button from "./Button";
-import { Badge } from "@/components/ui/badge";
 import heroImg from "@/assets/images/v2-dashboard.jpg";
-
-const floatingCards = [
-  { emoji: "💶", label: "Reste à vivre", sub: "1 585 € ce mois", side: "left" },
-  { emoji: "🔔", label: "Alerte courses", sub: "85 % du budget utilisé", side: "right" },
-];
+import copainHappy from "@/assets/mascot/copain-happy.png";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-linear-to-b from-surface via-white to-white pt-28 pb-16 sm:pt-36 sm:pb-24">
-      {/* Décor d'arrière-plan */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-linear-to-br from-primary/20 via-accent/15 to-transparent blur-3xl"
-      />
-
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
-        <div className="animate-fade-in-up text-center lg:text-left">
-          <Badge
-            variant="brand"
-            className="mb-5 bg-white px-4 py-1.5 text-sm font-medium shadow-soft"
+    <section className="relative overflow-hidden bg-cream pt-28 pb-20 sm:pt-36 lg:pb-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-y-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-10">
+        {/* Texte */}
+        <div className="lg:col-span-6 xl:col-span-6">
+          <p
+            className="rise inline-flex items-center gap-2 rounded-full bg-leaf-tint px-3.5 py-1.5 text-sm font-semibold text-leaf-deep"
+            style={{ "--i": 0 } as React.CSSProperties}
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-            </span>
+            <AppleLogo weight="fill" className="size-4" />
+            <AndroidLogo weight="fill" className="size-4" />
             Disponible sur iOS et Android
-          </Badge>
+          </p>
 
-          <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+          <h1
+            className="rise mt-6 text-[clamp(2.75rem,6.4vw,5rem)] font-bold leading-[0.98] text-ink"
+            style={{ "--i": 1 } as React.CSSProperties}
+          >
             Sache enfin où part{" "}
-            <span className="bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">
-              ton argent.
+            <span className="relative whitespace-nowrap text-leaf">
+              <span className="relative z-10">ton argent.</span>
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-[0.08em] -z-0 h-[0.28em] rounded-full bg-sun/80"
+              />
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-lg text-pretty text-lg leading-relaxed text-muted sm:text-xl lg:mx-0">
+          <p
+            className="rise mt-7 max-w-[46ch] text-lg leading-relaxed text-ink-soft sm:text-xl"
+            style={{ "--i": 2 } as React.CSSProperties}
+          >
             Planifie ton budget par catégorie, note tes dépenses en deux taps et
-            vois en un coup d&apos;œil ce qu&apos;il te reste — sans tableur ni
+            vois en un coup d&apos;œil ce qu&apos;il te reste. Sans tableur ni
             prise de tête.
           </p>
 
-          <StoreBadges className="mt-8" />
-
-          <div className="mt-5 flex justify-center lg:justify-start">
-            <Button href="#premium" variant="secondary" size="sm">
-              Voir les tarifs
-            </Button>
-          </div>
-
-          <div className="mt-8 flex items-center justify-center gap-5 text-sm text-muted lg:justify-start">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="text-amber-400">★★★★★</span>
-              <span className="font-medium text-foreground">5,0</span>
-            </span>
-            <span className="h-4 w-px bg-foreground/10" />
-            <span>7 jours d&apos;essai gratuit</span>
-            <span className="h-4 w-px bg-foreground/10" />
-            <span>100 % privé</span>
+          <div className="rise mt-9" style={{ "--i": 3 } as React.CSSProperties}>
+            <StoreBadges />
+            <a
+              href="#premium"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-leaf-deep underline decoration-leaf/30 underline-offset-4 transition-colors hover:decoration-leaf max-lg:flex max-lg:justify-center"
+            >
+              7 jours d&apos;essai gratuit, puis 4,99 €/mois
+              <ArrowDown weight="bold" className="size-3.5" />
+            </a>
           </div>
         </div>
 
-        <div className="animate-fade-in-up-delay-2 relative flex justify-center">
-          <div className="relative animate-float">
-            <div className="absolute -inset-6 rounded-[3rem] bg-linear-to-br from-primary/25 to-accent/25 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[2.75rem] border border-white/60 bg-white p-2 shadow-card">
-              <Image
-                src={heroImg}
-                alt="Budget Copain — Écran principal de l'app"
-                width={300}
-                height={600}
-                className="rounded-[2.25rem]"
-                priority
-                placeholder="blur"
-              />
-            </div>
-          </div>
-
-          {/* Cartes flottantes */}
-          {floatingCards.map((c) => (
+        {/* Visuel */}
+        <div
+          className="rise relative mx-auto w-full max-w-[30rem] lg:col-span-6 lg:max-w-none"
+          style={{ "--i": 2 } as React.CSSProperties}
+        >
+          <div className="relative mx-auto w-full max-w-[34rem] pt-10">
             <div
-              key={c.label}
-              className={`absolute hidden items-center gap-3 rounded-2xl sm:flex border border-white/60 bg-white/90 px-4 py-3 shadow-card backdrop-blur ${
-                c.side === "left"
-                  ? "-left-2 top-[30%] sm:-left-6"
-                  : "-right-2 bottom-20 sm:-right-6"
-              }`}
+              aria-hidden
+              className="absolute inset-x-0 top-[16%] bottom-[-1.5rem] rounded-[3rem] bg-leaf"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-xl">
-                {c.emoji}
-              </span>
-              <div className="text-left">
-                <p className="text-sm font-semibold text-foreground">
-                  {c.label}
-                </p>
-                <p className="text-xs text-muted">{c.sub}</p>
+              <div className="absolute inset-0 rounded-[3rem] bg-[radial-gradient(circle_at_80%_15%,oklch(0.62_0.14_150)_0,transparent_55%)]" />
+            </div>
+
+            <Image
+              src={copainHappy}
+              alt=""
+              width={140}
+              height={138}
+              priority
+              className="bob absolute top-[12%] left-0 z-20 w-20 drop-shadow-[0_12px_16px_oklch(0.25_0.06_155/0.3)] sm:-left-4 sm:w-28"
+            />
+
+            {/* Téléphone */}
+            <div className="relative z-10 mx-auto w-[64%] max-w-[19rem]">
+              <div className="rounded-[2.6rem] bg-ink p-2 shadow-phone">
+                <Image
+                  src={heroImg}
+                  alt="Écran d'accueil de Budget Copain : budget mensuel de 2 430 €, dépenses, revenus et reste du mois"
+                  sizes="(max-width: 1024px) 60vw, 340px"
+                  className="rounded-[2.1rem]"
+                  priority
+                  placeholder="blur"
+                />
               </div>
             </div>
-          ))}
+
+            {/* Pastilles */}
+            <div className="absolute top-[30%] -right-3 z-20 hidden items-center gap-3 rounded-2xl bg-paper px-4 py-3 shadow-card sm:flex lg:-right-8">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-leaf-tint text-leaf-deep">
+                <Wallet weight="duotone" className="size-5" />
+              </span>
+              <span className="text-left">
+                <span className="block text-sm font-semibold text-ink">
+                  Reste à vivre
+                </span>
+                <span className="block text-xs text-ink-soft">
+                  1 585 € ce mois
+                </span>
+              </span>
+            </div>
+            <div className="absolute bottom-[10%] -left-3 z-20 hidden items-center gap-3 rounded-2xl bg-paper px-4 py-3 shadow-card sm:flex lg:-left-10">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-sun text-sun-ink">
+                <BellRinging weight="duotone" className="size-5" />
+              </span>
+              <span className="text-left">
+                <span className="block text-sm font-semibold text-ink">
+                  Alerte courses
+                </span>
+                <span className="block text-xs text-ink-soft">
+                  85 % du budget utilisé
+                </span>
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

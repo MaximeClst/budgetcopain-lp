@@ -1,51 +1,74 @@
+import Image from "next/image";
+import SectionTitle from "./SectionTitle";
+import Reveal from "./Reveal";
 import configImg from "@/assets/images/v2-config-budget.jpg";
 import mouvementsImg from "@/assets/images/v2-mouvements.jpg";
 import projetImg from "@/assets/images/v2-nouveau-projet.jpg";
-import Image from "next/image";
-import SectionTitle from "./SectionTitle";
-import { Card } from "@/components/ui/card";
 import statsImg from "@/assets/images/stats.jpg";
 
 const screenshots = [
-  { src: configImg, alt: "Revenus et dépenses fixes" },
-  { src: mouvementsImg, alt: "Tous tes mouvements" },
-  { src: statsImg, alt: "Ton bilan copain" },
-  { src: projetImg, alt: "Projets d'épargne" },
+  {
+    src: configImg,
+    title: "Configure en 2 minutes",
+    alt: "Configuration du budget : revenus mensuels et dépenses fixes",
+  },
+  {
+    src: mouvementsImg,
+    title: "Tous tes mouvements",
+    alt: "Liste des mouvements du mois avec leur catégorie",
+  },
+  {
+    src: statsImg,
+    title: "Ton bilan copain",
+    alt: "Bilan de la semaine : graphique des dépenses et répartition par catégorie",
+  },
+  {
+    src: projetImg,
+    title: "Tes projets d'épargne",
+    alt: "Création d'un projet d'épargne commun avec un objectif de 8 000 €",
+  },
 ];
 
 export default function Screenshots() {
   return (
-    <section className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="section-y overflow-hidden bg-cream-2">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle
-          tag="Aperçu"
-          title="Un design pensé pour la simplicité"
-          description="Configure ton budget en 2 minutes, puis laisse Budget Copain faire les comptes."
+          eyebrow="Aperçu"
+          title="Configure ton budget, Copain fait les comptes"
+          description="Une interface claire, pensée pour être ouverte tous les jours sans effort."
         />
-
-        <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {screenshots.map((s, i) => (
-            <Card
-              key={s.alt}
-              className="group gap-0 overflow-hidden p-2 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card"
-            >
-              <div className="relative aspect-9/19 overflow-hidden rounded-xl bg-linear-to-b from-primary/10 to-accent/10">
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  fill
-                  className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                  sizes="(max-width: 640px) 50vw, 25vw"
-                  loading={i < 2 ? "eager" : "lazy"}
-                />
-              </div>
-              <p className="mt-2 text-center text-xs font-medium text-muted">
-                {s.alt}
-              </p>
-            </Card>
-          ))}
-        </div>
       </div>
+
+      <ol
+        className="scrollbar-none mx-auto mt-14 flex max-w-7xl snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-8 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible"
+        aria-label="Captures d'écran de l'app"
+      >
+        {screenshots.map((s, i) => (
+          <Reveal
+            as="li"
+            index={i}
+            key={s.title}
+            className="w-[68%] shrink-0 snap-start sm:w-[42%] lg:w-auto"
+          >
+            <div className="rounded-[2rem] bg-ink p-1.5 shadow-card">
+              <Image
+                src={s.src}
+                alt={s.alt}
+                sizes="(max-width: 640px) 68vw, (max-width: 1024px) 42vw, 300px"
+                className="aspect-[9/19.5] w-full rounded-[1.65rem] object-cover object-top"
+                placeholder="blur"
+              />
+            </div>
+            <p className="mt-4 flex items-baseline gap-2.5 font-display text-lg font-semibold text-ink">
+              <span className="text-sm tabular-nums text-leaf">
+                0{i + 1}
+              </span>
+              {s.title}
+            </p>
+          </Reveal>
+        ))}
+      </ol>
     </section>
   );
 }

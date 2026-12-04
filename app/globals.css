@@ -3,47 +3,79 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn/ui semantic tokens — mappés sur le design system Budget Copain */
+/*
+ * Budget Copain v2 : vert de l'app sur crème chaud.
+ * Stratégie « Committed » : le vert porte les grands aplats (hero, projets, CTA),
+ * le jaune soleil reste un accent ponctuel.
+ */
 :root {
-  --radius: 0.75rem;
+  --radius: 1rem;
 
-  --background: #ffffff;
-  --foreground: #1b1830;
-  --card: #ffffff;
-  --card-foreground: #1b1830;
-  --popover: #ffffff;
-  --popover-foreground: #1b1830;
-  --primary: #6366f1;
-  --primary-foreground: #ffffff;
-  --secondary: #f6f5fd;
-  --secondary-foreground: #1b1830;
-  --muted: #f6f5fd;
-  --muted-foreground: #64627a;
-  --accent: #efedfb;
-  --accent-foreground: #1b1830;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #e7e4f7;
-  --input: #e7e4f7;
-  --ring: #6366f1;
+  /* Neutres teintés (crème légèrement chaud) */
+  --cream: oklch(0.975 0.013 95);
+  --cream-2: oklch(0.948 0.02 100);
+  --paper: oklch(0.993 0.005 95);
+  --ink: oklch(0.25 0.03 155);
+  --ink-soft: oklch(0.45 0.025 150);
+  --line: oklch(0.895 0.022 110);
+
+  /* Vert Copain */
+  --leaf: oklch(0.5 0.125 152);
+  --leaf-hover: oklch(0.45 0.115 152);
+  --leaf-deep: oklch(0.33 0.075 155);
+  --leaf-bright: oklch(0.78 0.17 148);
+  --leaf-tint: oklch(0.94 0.045 150);
+
+  /* Accent soleil */
+  --sun: oklch(0.88 0.14 92);
+  --sun-ink: oklch(0.38 0.08 75);
+
+  /* shadcn/ui */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--leaf);
+  --primary-foreground: var(--paper);
+  --secondary: var(--cream-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--cream-2);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--sun);
+  --accent-foreground: var(--sun-ink);
+  --destructive: oklch(0.58 0.2 27);
+  --destructive-foreground: var(--paper);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--leaf);
 }
 
 @theme inline {
-  /* Brand — indigo / violet (aligné app) */
-  --color-primary: #6366f1;
-  --color-primary-dark: #4f46e5;
-  --color-primary-light: #a5b4fc;
-  --color-accent: #8b5cf6;
-  --color-accent-light: #c4b5fd;
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-leaf-hover: var(--leaf-hover);
+  --color-leaf-deep: var(--leaf-deep);
+  --color-leaf-bright: var(--leaf-bright);
+  --color-leaf-tint: var(--leaf-tint);
+  --color-sun: var(--sun);
+  --color-sun-ink: var(--sun-ink);
 
-  /* Surfaces — friendly, légèrement teintées (pas de gris froid) */
-  --color-surface: #f6f5fd;
-  --color-surface-alt: #efedfb;
-  --color-foreground: #1b1830;
-  --color-muted: #64627a;
+  /* Alias historiques (pages légales, primitives shadcn) */
+  --color-surface: var(--cream-2);
+  --color-surface-alt: var(--leaf-tint);
+  --color-muted: var(--ink-soft);
+  --color-primary: var(--leaf);
+  --color-primary-dark: var(--leaf-hover);
 
-  /* shadcn/ui — tokens sémantiques additionnels */
   --color-background: var(--background);
+  --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -52,6 +84,7 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -59,26 +92,27 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* Typo */
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif,
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), ui-sans-serif,
     system-ui, sans-serif;
 
-  /* Ombres douces (warm & friendly) */
-  --shadow-soft: 0 2px 8px -2px rgba(27, 24, 48, 0.06),
-    0 8px 24px -4px rgba(99, 102, 241, 0.08);
-  --shadow-card: 0 4px 16px -4px rgba(27, 24, 48, 0.08),
-    0 12px 32px -8px rgba(99, 102, 241, 0.12);
-  --shadow-glow: 0 8px 32px -4px rgba(99, 102, 241, 0.35);
+  /* Ombres teintées vert, diffuses */
+  --shadow-soft: 0 1px 2px oklch(0.3 0.05 155 / 0.06),
+    0 12px 32px -16px oklch(0.3 0.05 155 / 0.18);
+  --shadow-card: 0 2px 4px oklch(0.3 0.05 155 / 0.05),
+    0 24px 48px -24px oklch(0.3 0.05 155 / 0.28);
+  --shadow-phone: 0 40px 80px -32px oklch(0.25 0.06 155 / 0.45),
+    0 12px 24px -12px oklch(0.25 0.06 155 / 0.25);
 
-  /* Animations accordion (shadcn) */
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-accordion-down: accordion-down 0.3s var(--ease-out-quint);
+  --animate-accordion-up: accordion-up 0.25s var(--ease-out-quint);
 }
 
 @layer base {
@@ -87,30 +121,52 @@
   ::before {
     border-color: var(--border);
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--sun);
+    color: var(--ink);
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Rythme vertical des sections */
+@utility section-y {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
 }
 
-body {
-  background: #ffffff;
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
+/* Bande défilante sans barre visible */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-/* Titres en police d'affichage par défaut */
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-@keyframes fade-in-up {
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -118,13 +174,13 @@ h3 {
   }
 }
 
-@keyframes float {
+@keyframes bob {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(-4deg);
   }
   50% {
-    transform: translateY(-12px);
+    transform: translateY(-10px) rotate(2deg);
   }
 }
 
@@ -146,32 +202,42 @@ h3 {
   }
 }
 
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out both;
+/* Cascade au chargement : style={{ "--i": n }} */
+.rise {
+  animation: rise 0.9s var(--ease-out-quint) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
 }
 
-.animate-fade-in-up-delay-1 {
-  animation: fade-in-up 0.6s ease-out 0.1s both;
+.bob {
+  animation: bob 5s ease-in-out infinite;
 }
 
-.animate-fade-in-up-delay-2 {
-  animation: fade-in-up 0.6s ease-out 0.2s both;
+/* Révélation au scroll (<Reveal>) ; masqué seulement si le JS tourne */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s var(--ease-out-quint),
+    transform 0.8s var(--ease-out-quint);
+  transition-delay: calc(var(--i, 0) * 80ms);
 }
 
-.animate-fade-in-up-delay-3 {
-  animation: fade-in-up 0.6s ease-out 0.3s both;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in-up,
-  .animate-fade-in-up-delay-1,
-  .animate-fade-in-up-delay-2,
-  .animate-fade-in-up-delay-3,
-  .animate-float {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .bob {
     animation: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

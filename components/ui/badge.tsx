@@ -10,7 +10,7 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default: "border-transparent bg-primary text-primary-foreground",
-        brand: "border-primary/15 bg-primary/5 text-primary",
+        brand: "border-transparent bg-leaf-tint text-leaf-deep",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         outline: "border-foreground/15 text-foreground",
       },

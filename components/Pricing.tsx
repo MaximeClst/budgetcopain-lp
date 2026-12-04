@@ -1,28 +1,26 @@
+import { Check, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import SectionTitle from "./SectionTitle";
 import StoreLinkButton from "./StoreLinkButton";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import Reveal from "./Reveal";
+import { cn } from "@/lib/utils";
 
 const plans = [
   {
     name: "Mensuel",
     price: "4,99 €",
-    period: "/ mois",
-    note: "7 jours d'essai gratuit",
+    period: "par mois",
+    note: "Commence par 7 jours d'essai gratuit. Sans engagement.",
     cta: "Commencer l'essai gratuit",
-    variant: "secondary" as const,
-    highlight: false,
+    featured: false,
   },
   {
     name: "À vie",
     price: "24,99 €",
-    period: "une fois",
-    note: "Un seul paiement, sans abonnement",
+    period: "une seule fois",
+    note: "Un paiement, aucun abonnement. Rentabilisé en 5 mois environ.",
     cta: "Débloquer à vie",
-    variant: "primary" as const,
-    highlight: true,
+    featured: true,
     badge: "Le plus avantageux",
-    hint: "Rentabilisé en ~5 mois",
   },
 ];
 
@@ -31,7 +29,7 @@ const features = [
   "Catégories illimitées et personnalisables",
   "Dépenses récurrentes automatiques",
   "Bilan copain : semaine, mois, année",
-  "Projets d'épargne perso & communs",
+  "Projets d'épargne perso et communs",
   "Alertes intelligentes de budget",
   "Historique complet, sans limite",
   "Toutes les futures mises à jour",
@@ -39,95 +37,87 @@ const features = [
 
 export default function Pricing() {
   return (
-    <section id="premium" className="scroll-mt-20 bg-surface py-20 sm:py-28">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+    <section id="premium" className="section-y scroll-mt-20 bg-cream">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionTitle
-          tag="Premium"
-          title="Choisis ta formule"
-          description="Toutes les fonctionnalités Premium, sans limite. Commence par l'essai gratuit, ou débloque l'accès à vie en un paiement."
+          align="center"
+          eyebrow="Tarifs"
+          title="Une formule simple, tout inclus"
+          description="Les deux formules débloquent toutes les fonctionnalités. Teste gratuitement pendant 7 jours, ou passe à vie en un paiement."
         />
 
-        {/* Offres */}
-        <div className="mt-16 grid items-stretch gap-6 md:grid-cols-2">
-          {plans.map((plan) => (
-            <Card
+        <div className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
+          {plans.map((plan, i) => (
+            <Reveal
               key={plan.name}
-              className={`relative gap-0 rounded-[2rem] p-8 ${
-                plan.highlight
-                  ? "border-primary/30 shadow-card"
-                  : "border-primary/10"
-              }`}
-            >
-              {plan.badge && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-linear-to-r from-primary to-accent px-4 py-1.5 text-xs font-bold text-white shadow-glow">
-                  {plan.badge}
-                </span>
+              index={i}
+              className={cn(
+                "relative flex flex-col rounded-[2rem] p-8 sm:p-10",
+                plan.featured
+                  ? "bg-leaf-deep text-paper shadow-card"
+                  : "border border-line bg-paper"
               )}
-
-              <h3 className="text-lg font-semibold text-foreground">
-                {plan.name}
-              </h3>
-
-              <div className="mt-3 flex items-baseline gap-1.5">
-                <span className="text-5xl font-extrabold tracking-tight text-foreground">
-                  {plan.price}
-                </span>
-                <span className="text-sm text-muted">{plan.period}</span>
+            >
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="text-xl font-bold">{plan.name}</h3>
+                {plan.badge && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-xs font-bold text-ink">
+                    <Sparkle weight="fill" className="size-3.5" />
+                    {plan.badge}
+                  </span>
+                )}
               </div>
 
-              <p className="mt-2 text-sm text-muted">{plan.note}</p>
-
-              {plan.hint && (
-                <Badge variant="brand" className="mt-3 px-3 py-1">
-                  ✦ {plan.hint}
-                </Badge>
-              )}
+              <p className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="whitespace-nowrap font-display text-5xl font-bold leading-none tabular-nums sm:text-6xl">
+                  {plan.price}
+                </span>
+                <span
+                  className={plan.featured ? "text-paper/80" : "text-ink-soft"}
+                >
+                  {plan.period}
+                </span>
+              </p>
+              <p
+                className={cn(
+                  "mt-4 leading-relaxed",
+                  plan.featured ? "text-paper/90" : "text-ink-soft"
+                )}
+              >
+                {plan.note}
+              </p>
 
               <div className="min-h-8 flex-1" />
               <StoreLinkButton
-                variant={plan.variant}
-                size="md"
+                variant={plan.featured ? "sun" : "primary"}
+                size="lg"
                 className="w-full"
               >
                 {plan.cta}
               </StoreLinkButton>
-            </Card>
+            </Reveal>
           ))}
         </div>
 
-        {/* Fonctionnalités incluses */}
-        <Card className="mt-8 gap-0 rounded-[2rem] border-primary/10 p-8">
-          <p className="text-center text-sm font-semibold text-foreground">
-            Les deux formules incluent
+        <div className="mx-auto mt-14 max-w-4xl border-t border-line pt-10">
+          <p className="font-display text-lg font-semibold text-ink">
+            Inclus dans les deux formules
           </p>
-          <ul className="mx-auto mt-6 grid max-w-2xl gap-3 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2">
             {features.map((f) => (
-              <li key={f} className="flex items-start gap-2.5 text-sm text-muted">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                  <svg
-                    className="h-3 w-3 text-primary"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={3}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M4.5 12.75l6 6 9-13.5"
-                    />
-                  </svg>
+              <li key={f} className="flex items-start gap-3 text-ink">
+                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-leaf-tint text-leaf">
+                  <Check weight="bold" className="size-3.5" />
                 </span>
                 {f}
               </li>
             ))}
           </ul>
-        </Card>
-
-        <p className="mt-8 text-center text-sm text-muted">
-          Essai gratuit de 7 jours sur l&apos;abonnement · Sans engagement ·
-          Paiement sécurisé via l&apos;App Store ou Google Play
-        </p>
+          <p className="mt-10 text-sm text-ink-soft">
+            Paiement sécurisé via l&apos;App Store ou Google Play. L&apos;abonnement
+            s&apos;annule à tout moment depuis ton store.
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MenuIcon } from "lucide-react";
+import { List } from "@phosphor-icons/react/dist/ssr";
 import { NAV_LINKS } from "@/lib/constants";
 import StoreLinkButton from "./StoreLinkButton";
 import { AppStoreBadge, GooglePlayBadge } from "./StoreBadges";
@@ -21,11 +21,11 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-primary/5 bg-white/75 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="fixed top-0 z-50 w-full border-b border-line/70 bg-cream/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2 text-xl font-bold text-foreground"
+          className="flex items-center gap-2.5 font-display text-xl font-bold text-ink"
         >
           <Image
             src={logo}
@@ -42,7 +42,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-foreground"
+              className="text-sm font-medium text-ink-soft transition-colors hover:text-ink"
             >
               {link.label}
             </Link>
@@ -54,13 +54,13 @@ export default function Header() {
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface md:hidden"
+              className="flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-cream-2 md:hidden"
               aria-label="Ouvrir le menu"
             >
-              <MenuIcon className="h-5 w-5" />
+              <List weight="bold" className="size-6" />
             </button>
           </SheetTrigger>
-          <SheetContent side="right" className="p-0">
+          <SheetContent side="right" className="bg-cream p-0">
             <SheetHeader>
               <SheetTitle className="flex items-center gap-2 text-lg">
                 <Image
@@ -78,7 +78,7 @@ export default function Header() {
                 <SheetClose asChild key={link.href}>
                   <Link
                     href={link.href}
-                    className="border-b border-primary/5 py-3 text-sm font-medium text-muted transition-colors hover:text-foreground"
+                    className="border-b border-line py-4 font-display text-lg font-semibold text-ink transition-colors hover:text-leaf"
                   >
                     {link.label}
                   </Link>
@@ -86,7 +86,7 @@ export default function Header() {
               ))}
             </nav>
             <div className="flex flex-col gap-3 px-4 pt-4">
-              <p className="text-xs font-medium text-muted">
+              <p className="text-sm font-medium text-ink-soft">
                 Télécharge Budget Copain
               </p>
               <AppStoreBadge className="w-full justify-center" />

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SectionTitle from "./SectionTitle";
 import {
   Accordion,
@@ -43,15 +44,29 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="scroll-mt-20 bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <SectionTitle
-          tag="FAQ"
-          title="Questions fréquentes"
-          description="Tu as une question ? On a sûrement la réponse."
-        />
+    <section id="faq" className="section-y scroll-mt-20 bg-paper">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <SectionTitle eyebrow="FAQ" title="Questions fréquentes" />
+            <p className="mt-5 max-w-[36ch] leading-relaxed text-ink-soft">
+              Une autre question ? Écris-nous depuis la page{" "}
+              <Link
+                href="/support"
+                className="font-semibold text-leaf underline decoration-leaf/30 underline-offset-4 hover:decoration-leaf"
+              >
+                Support
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
 
-        <Accordion type="single" collapsible className="mt-12">
+        <Accordion
+          type="single"
+          collapsible
+          className="border-t border-line lg:col-span-8"
+        >
           {faqs.map((faq, i) => (
             <AccordionItem key={i} value={`item-${i}`}>
               <AccordionTrigger>{faq.q}</AccordionTrigger>

@@ -5,7 +5,7 @@ import { useStoreUrl } from "@/lib/useStoreUrl";
 
 type Props = {
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "outline";
+  variant?: "primary" | "secondary" | "outline" | "sun";
   size?: "sm" | "md" | "lg";
   className?: string;
 };

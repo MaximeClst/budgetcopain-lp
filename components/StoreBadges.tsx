@@ -21,7 +21,7 @@ function GooglePlayLogo({ className }: { className?: string }) {
 }
 
 const badgeClass =
-  "inline-flex h-12 min-w-[9.75rem] items-center gap-2.5 rounded-xl border border-white/15 bg-black px-3 text-white sm:h-14 sm:min-w-[11.5rem] sm:gap-3 sm:px-4 transition-transform duration-200 hover:scale-105";
+  "inline-flex h-12 min-w-[9.75rem] items-center gap-2.5 rounded-xl border border-paper/15 bg-ink px-3 text-paper transition-transform duration-300 ease-(--ease-out-quint) hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-leaf-bright sm:h-14 sm:min-w-[11.5rem] sm:gap-3 sm:px-4";
 
 export function AppStoreBadge({ className }: { className?: string }) {
   return (
