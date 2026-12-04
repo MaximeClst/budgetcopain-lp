@@ -1,12 +1,12 @@
 import Image from "next/image";
-import AppStoreBadge from "./AppStoreBadge";
+import StoreBadges from "./StoreBadges";
 import Button from "./Button";
 import { Badge } from "@/components/ui/badge";
-import heroImg from "@/assets/images/hero-section.jpg";
+import heroImg from "@/assets/images/v2-dashboard.jpg";
 
 const floatingCards = [
-  { emoji: "🍽️", label: "Restaurants", sub: "120 € ce mois", side: "left" },
-  { emoji: "🔔", label: "Budget courses", sub: "85 % utilisé", side: "right" },
+  { emoji: "💶", label: "Reste à vivre", sub: "1 585 € ce mois", side: "left" },
+  { emoji: "🔔", label: "Alerte courses", sub: "85 % du budget utilisé", side: "right" },
 ];
 
 export default function Hero() {
@@ -28,7 +28,7 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
-            Disponible sur iOS
+            Disponible sur iOS et Android
           </Badge>
 
           <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -39,14 +39,16 @@ export default function Hero() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-lg text-pretty text-lg leading-relaxed text-muted sm:text-xl lg:mx-0">
-            Suis tes dépenses du quotidien en deux taps, vois où va ton argent et
-            garde le contrôle de ton budget — sans tableur ni prise de tête.
+            Planifie ton budget par catégorie, note tes dépenses en deux taps et
+            vois en un coup d&apos;œil ce qu&apos;il te reste — sans tableur ni
+            prise de tête.
           </p>
 
-          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row lg:justify-start">
-            <AppStoreBadge />
-            <Button href="#premium" variant="secondary" size="md">
-              Découvrir Premium
+          <StoreBadges className="mt-8" />
+
+          <div className="mt-5 flex justify-center lg:justify-start">
+            <Button href="#premium" variant="secondary" size="sm">
+              Voir les tarifs
             </Button>
           </div>
 
@@ -56,7 +58,7 @@ export default function Hero() {
               <span className="font-medium text-foreground">5,0</span>
             </span>
             <span className="h-4 w-px bg-foreground/10" />
-            <span>Gratuit pour commencer</span>
+            <span>7 jours d&apos;essai gratuit</span>
             <span className="h-4 w-px bg-foreground/10" />
             <span>100 % privé</span>
           </div>
@@ -82,9 +84,9 @@ export default function Hero() {
           {floatingCards.map((c) => (
             <div
               key={c.label}
-              className={`absolute flex items-center gap-3 rounded-2xl border border-white/60 bg-white/90 px-4 py-3 shadow-card backdrop-blur ${
+              className={`absolute hidden items-center gap-3 rounded-2xl sm:flex border border-white/60 bg-white/90 px-4 py-3 shadow-card backdrop-blur ${
                 c.side === "left"
-                  ? "-left-2 top-16 sm:-left-6"
+                  ? "-left-2 top-[30%] sm:-left-6"
                   : "-right-2 bottom-20 sm:-right-6"
               }`}
             >

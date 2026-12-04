@@ -1,8 +1,7 @@
 import SectionTitle from "./SectionTitle";
-import Button from "./Button";
+import StoreLinkButton from "./StoreLinkButton";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { APP_STORE_URL } from "@/lib/constants";
 
 const plans = [
   {
@@ -10,7 +9,7 @@ const plans = [
     price: "4,99 €",
     period: "/ mois",
     note: "7 jours d'essai gratuit",
-    cta: "Commencer l'essai",
+    cta: "Commencer l'essai gratuit",
     variant: "secondary" as const,
     highlight: false,
   },
@@ -19,7 +18,7 @@ const plans = [
     price: "24,99 €",
     period: "une fois",
     note: "Un seul paiement, sans abonnement",
-    cta: "Passer à vie",
+    cta: "Débloquer à vie",
     variant: "primary" as const,
     highlight: true,
     badge: "Le plus avantageux",
@@ -28,11 +27,13 @@ const plans = [
 ];
 
 const features = [
-  "Transactions & catégories illimitées",
-  "Projets perso & communs illimités",
+  "Budget prévisionnel par catégorie",
+  "Catégories illimitées et personnalisables",
+  "Dépenses récurrentes automatiques",
+  "Bilan copain : semaine, mois, année",
+  "Projets d'épargne perso & communs",
   "Alertes intelligentes de budget",
-  "Suivi et statistiques détaillés",
-  "Sauvegarde et synchronisation",
+  "Historique complet, sans limite",
   "Toutes les futures mises à jour",
 ];
 
@@ -82,15 +83,14 @@ export default function Pricing() {
                 </Badge>
               )}
 
-              <Button
-                href={APP_STORE_URL}
+              <div className="min-h-8 flex-1" />
+              <StoreLinkButton
                 variant={plan.variant}
                 size="md"
-                className="mt-auto w-full"
-                external
+                className="w-full"
               >
                 {plan.cta}
-              </Button>
+              </StoreLinkButton>
             </Card>
           ))}
         </div>
@@ -126,7 +126,7 @@ export default function Pricing() {
 
         <p className="mt-8 text-center text-sm text-muted">
           Essai gratuit de 7 jours sur l&apos;abonnement · Sans engagement ·
-          Paiement sécurisé via l&apos;App Store
+          Paiement sécurisé via l&apos;App Store ou Google Play
         </p>
       </div>
     </section>

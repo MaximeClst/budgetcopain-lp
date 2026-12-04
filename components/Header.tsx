@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MenuIcon } from "lucide-react";
-import { NAV_LINKS, APP_STORE_URL } from "@/lib/constants";
-import { Button } from "@/components/ui/button";
+import { NAV_LINKS } from "@/lib/constants";
+import StoreLinkButton from "./StoreLinkButton";
+import { AppStoreBadge, GooglePlayBadge } from "./StoreBadges";
 import {
   Sheet,
   SheetClose,
@@ -46,11 +47,7 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <Button asChild size="sm">
-            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
-              Télécharger
-            </a>
-          </Button>
+          <StoreLinkButton size="sm">Télécharger</StoreLinkButton>
         </nav>
 
         {/* Menu mobile */}
@@ -88,16 +85,12 @@ export default function Header() {
                 </SheetClose>
               ))}
             </nav>
-            <div className="px-4 pt-2">
-              <Button asChild size="sm" className="w-full">
-                <a
-                  href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Télécharger sur l&apos;App Store
-                </a>
-              </Button>
+            <div className="flex flex-col gap-3 px-4 pt-4">
+              <p className="text-xs font-medium text-muted">
+                Télécharge Budget Copain
+              </p>
+              <AppStoreBadge className="w-full justify-center" />
+              <GooglePlayBadge className="w-full justify-center" />
             </div>
           </SheetContent>
         </Sheet>

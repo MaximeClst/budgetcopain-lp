@@ -1,16 +1,16 @@
-import budgetImg from "@/assets/images/budget.png";
-import depenseImg from "@/assets/images/depense.png";
-import projetImg from "@/assets/images/projet.png";
+import configImg from "@/assets/images/v2-config-budget.jpg";
+import mouvementsImg from "@/assets/images/v2-mouvements.jpg";
+import projetImg from "@/assets/images/v2-nouveau-projet.jpg";
 import Image from "next/image";
 import SectionTitle from "./SectionTitle";
 import { Card } from "@/components/ui/card";
 import statsImg from "@/assets/images/stats.jpg";
 
 const screenshots = [
-  { src: budgetImg, alt: "Vue d'ensemble du budget" },
-  { src: depenseImg, alt: "Catégories et dépenses" },
-  { src: projetImg, alt: "Projets & objectifs" },
-  { src: statsImg, alt: "Statistiques et tendances" },
+  { src: configImg, alt: "Revenus et dépenses fixes" },
+  { src: mouvementsImg, alt: "Tous tes mouvements" },
+  { src: statsImg, alt: "Ton bilan copain" },
+  { src: projetImg, alt: "Projets d'épargne" },
 ];
 
 export default function Screenshots() {
@@ -20,7 +20,7 @@ export default function Screenshots() {
         <SectionTitle
           tag="Aperçu"
           title="Un design pensé pour la simplicité"
-          description="Découvre l'interface claire et intuitive de Budget Copain."
+          description="Configure ton budget en 2 minutes, puis laisse Budget Copain faire les comptes."
         />
 
         <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
@@ -34,7 +34,7 @@ export default function Screenshots() {
                   src={s.src}
                   alt={s.alt}
                   fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   sizes="(max-width: 640px) 50vw, 25vw"
                   loading={i < 2 ? "eager" : "lazy"}
                 />

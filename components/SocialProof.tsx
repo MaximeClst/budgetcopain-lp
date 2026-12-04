@@ -2,8 +2,8 @@ import { Card } from "@/components/ui/card";
 
 const stats = [
   { value: "5,0 ★", label: "Note sur l'App Store" },
-  { value: "5", label: "Avis vérifiés" },
-  { value: "0 €", label: "Pour commencer" },
+  { value: "4,99 €", label: "Par mois, ou 24,99 € à vie" },
+  { value: "7 jours", label: "D'essai gratuit" },
   { value: "100 %", label: "Privé & chiffré" },
 ];
 

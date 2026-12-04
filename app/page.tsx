@@ -3,6 +3,8 @@ import Hero from "@/components/Hero";
 import SocialProof from "@/components/SocialProof";
 import Features from "@/components/Features";
 import Screenshots from "@/components/Screenshots";
+import SharedGroups from "@/components/SharedGroups";
+import DownloadCTA from "@/components/DownloadCTA";
 import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
@@ -17,8 +19,10 @@ export default function Home() {
         <SocialProof />
         <Features />
         <Screenshots />
+        <SharedGroups />
         <Pricing />
         <FAQ />
+        <DownloadCTA />
       </main>
       <Footer />
       <MobileCTA />

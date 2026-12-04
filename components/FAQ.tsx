@@ -8,40 +8,36 @@ import {
 
 const faqs = [
   {
-    q: "Combien coûte Budget Copain Premium ?",
-    a: "Deux formules au choix : l'abonnement à 4,99 €/mois (avec 7 jours d'essai gratuit), ou l'accès à vie à 24,99 € en paiement unique, sans abonnement. Les deux débloquent toutes les fonctionnalités Premium.",
+    q: "Budget Copain est-il disponible sur Android ?",
+    a: "Oui. Budget Copain est disponible sur iPhone (App Store) et sur Android (Google Play), avec les mêmes fonctionnalités sur les deux.",
   },
   {
-    q: "Y a-t-il un essai gratuit ?",
-    a: "Oui, l'abonnement mensuel inclut 7 jours d'essai gratuit. Tu peux tout tester sans engagement et annuler avant la fin de l'essai si l'app ne te convient pas.",
+    q: "Combien coûte Budget Copain ?",
+    a: "Deux formules au choix : l'abonnement à 4,99 €/mois, avec 7 jours d'essai gratuit, ou l'accès à vie à 24,99 € en un seul paiement, sans abonnement. Les deux débloquent toutes les fonctionnalités.",
   },
   {
-    q: "Puis-je annuler mon abonnement Premium ?",
-    a: "Oui. L'abonnement mensuel (4,99 €/mois) s'annule à tout moment depuis les réglages de ton compte Apple, et tu gardes l'accès jusqu'à la fin de la période en cours. L'accès à vie (24,99 €) est un achat unique : il n'y a rien à annuler.",
+    q: "Comment fonctionne l'essai gratuit ?",
+    a: "L'abonnement mensuel commence par 7 jours d'essai gratuit. Tu peux tout tester, et si tu annules avant la fin de l'essai, tu ne paies rien. Sinon, l'abonnement démarre à 4,99 €/mois.",
   },
   {
-    q: "Est-ce que mes données sont privées ?",
-    a: "Absolument. Tes données financières sont chiffrées et ne sont jamais revendues à des tiers.",
+    q: "Comment annuler mon abonnement ?",
+    a: "L'abonnement se gère depuis ton store : sur iPhone, dans Réglages > ton nom > Abonnements ; sur Android, dans l'app Google Play > Profil > Paiements et abonnements > Abonnements. Tu gardes l'accès jusqu'à la fin de la période en cours. L'accès à vie est un achat unique : il n'y a rien à annuler.",
   },
   {
-    q: "L'application est-elle gratuite ?",
-    a: "Non. Budget Copain est une application payante, avec 7 jours d'essai gratuit pour tout tester sans engagement. Ensuite, tu peux choisir l'abonnement à 4,99 €/mois ou l'accès à vie à 24,99 € en paiement unique.",
-  },
-  {
-    q: "Que comprend Premium ?",
-    a: "Premium inclut : transactions et catégories illimitées, projets perso et communs illimités, alertes intelligentes, et toutes les futures mises à jour.",
+    q: "Que comprend Budget Copain ?",
+    a: "Budget prévu par catégorie, suivi des dépenses et du reste à vivre, dépenses récurrentes, bilan de la semaine, du mois ou de l'année, projets d'épargne perso et communs, alertes intelligentes, catégories personnalisables et toutes les futures mises à jour.",
   },
   {
     q: "Comment fonctionnent les projets partagés ?",
-    a: "Crée un projet Perso pour épargner seul, ou Commun pour partager les dépenses à plusieurs. Pour un projet commun, partage le lien d'invitation : chaque membre ajoute ses dépenses et l'app calcule automatiquement les soldes et qui doit combien à qui. Tu restes l'admin du projet.",
+    a: "Crée un projet Perso pour épargner seul, ou Commun pour partager un budget à plusieurs (voyage, coloc, mariage…). Invite tes proches avec un lien : chacun ajoute ses dépenses, et tout le monde voit la progression et qui a payé quoi. Tu restes l'admin du projet.",
+  },
+  {
+    q: "Est-ce que mes données sont privées ?",
+    a: "Oui. Budget Copain ne se connecte pas à ta banque : tu saisis toi-même tes montants. Tes données sont chiffrées et ne sont jamais revendues à des tiers.",
   },
   {
     q: "Comment restaurer un achat ?",
-    a: "Va dans Réglages > Premium > Restaurer les achats. Ton accès sera automatiquement restauré si tu utilises le même compte Apple.",
-  },
-  {
-    q: "L'app est-elle disponible sur Android ?",
-    a: "Pour le moment, Budget Copain est uniquement disponible sur iOS. La version Android est en cours de développement.",
+    a: "Ouvre l'écran Premium dans l'app et appuie sur « Restaurer », en bas de l'écran. Ton accès est restauré si tu utilises le même compte Apple ou Google que lors de l'achat.",
   },
 ];
 

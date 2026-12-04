@@ -15,7 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 const title = "Budget Copain — Sache enfin où part ton argent";
 const description =
-  "Le suivi de tes dépenses du quotidien, simple et privé. Catégorise en deux taps, vois où va ton argent et reçois une alerte avant de dépasser. Gratuit sur l'App Store.";
+  "Planifie ton budget par catégorie, suis tes dépenses et ton reste à vivre, épargne à plusieurs. 7 jours d'essai gratuit, sur iPhone et Android.";
 
 export const metadata: Metadata = {
   title,
@@ -26,7 +26,10 @@ export const metadata: Metadata = {
     "suivi dépenses",
     "gestion dépenses quotidien",
     "catégories de dépenses",
-    "app iOS",
+    "app budget iPhone",
+    "app budget Android",
+    "reste à vivre",
+    "épargne partagée",
   ],
   openGraph: {
     title,

@@ -1,7 +1,7 @@
 import logo from "@/assets/logo/Logo-bc.jpg";
 import Image from "next/image";
 import Link from "next/link";
-import AppStoreBadge from "./AppStoreBadge";
+import StoreBadges from "./StoreBadges";
 import { NAV_LINKS } from "@/lib/constants";
 
 const legalLinks = [
@@ -28,12 +28,10 @@ export default function Footer() {
               Budget Copain
             </div>
             <p className="mt-3 max-w-xs text-sm text-muted">
-              Sache enfin où part ton argent. Le suivi de tes dépenses du
-              quotidien, simple et privé.
+              Ton pote pour gérer ton budget. Planifie, suis tes dépenses et
+              épargne à plusieurs — sur iPhone et Android.
             </p>
-            <div className="mt-6">
-              <AppStoreBadge />
-            </div>
+            <StoreBadges className="mt-6" align="start" />
           </div>
 
           {/* Produit */}

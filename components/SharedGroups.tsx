@@ -16,7 +16,7 @@ const modes = [
     emoji: "👥",
     title: "Projet commun",
     description:
-      "Vacances, coloc, sorties entre amis… Chacun ajoute ses dépenses, l'app répartit les parts et te dit en un coup d'œil le solde de chaque membre. Fini les tableurs et les « tu me dois combien déjà ? ».",
+      "Vacances, coloc, sorties entre amis… Chacun ajoute ses dépenses, et tu vois en un coup d'œil combien chacun a dépensé et ce qu'il reste sur l'objectif. Fini les tableurs et les « tu me dois combien déjà ? ».",
     highlight: true,
   },
 ];
@@ -38,7 +38,7 @@ const steps = [
     step: "3",
     title: "Suivez tout en temps réel",
     description:
-      "Chaque dépense est catégorisée et partagée. L'app calcule les soldes automatiquement.",
+      "Chaque dépense est catégorisée et partagée. L'app fait les totaux par membre et par catégorie.",
   },
 ];
 
@@ -63,7 +63,7 @@ export default function SharedGroups() {
         <SectionTitle
           tag="Projets partagés"
           title="Vos projets à plusieurs, sans le casse-tête des comptes"
-          description="Que ce soit pour épargner ensemble ou partager les dépenses d'un voyage, Budget Copain calcule automatiquement qui a payé quoi — et qui doit combien à qui."
+          description="Que ce soit pour épargner ensemble ou partager les dépenses d'un voyage, Budget Copain range chaque dépense et te montre qui a payé quoi."
         />
 
         {/* Les deux modes */}
